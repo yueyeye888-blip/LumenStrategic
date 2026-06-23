@@ -15,7 +15,7 @@
         <a href="#" class="logo" style="text-decoration: none; display: flex; align-items: center;">
             <span style="font-size:22px; font-weight:800; color:#fff; letter-spacing:1px; font-family:\'Inter\',sans-serif; text-align:left; line-height:1.2; display:flex; gap:6px;">LUMEN <span style="color:#f9d976;">STRATEGIC</span></span>
         </a>
-                <div style="display: flex; align-items: center; gap: 30px;">
+                <div class="nav-right-wrap" style="display: flex; align-items: center; gap: 30px;">
             <ul class="nav-links">
                 <li><a href="#about" data-i18n="nav-about">About</a></li>
                 <li><a href="#services" data-i18n="nav-services">Services</a></li>
@@ -26,6 +26,10 @@
                 <span id="lang-en-btn" style="color:#fff; font-weight:700;">EN</span> 
                 <span style="opacity:0.3; margin:0 2px;">|</span> 
                 <span id="lang-zh-btn" style="color:rgba(255,255,255,0.5);">中</span>
+            </div>
+        
+            <div class="hamburger" id="mobile-menu-btn">
+                <span></span><span></span><span></span>
             </div>
         </div>
     </nav>
@@ -178,13 +182,6 @@
                         <p data-i18n="crit-p-5"></p>
                     </div>
                 </div>
-                <div class="criteria-item">
-                    <div class="criteria-number">06</div>
-                    <div class="criteria-text">
-                        <div class="criteria-label" data-i18n="crit-lbl-6"></div>
-                        <p data-i18n="crit-p-6"></p>
-                    </div>
-                </div>
 </div>
         </div>
     </section>
@@ -286,7 +283,7 @@
         // 当你买好服务器后，请将这里的地址替换为你服务器的真实 IP 或者域名
         // 例如： "http://123.45.67.89:5000/api/submit"
         // API Endpoint is now securely relative because frontend and backend will share the same domain (https://lumstrat.com)
-        window.BACKEND_API_URL = "/api/submit";
+        window.BACKEND_API_URL = "http://127.0.0.1:5000/api/submit";
 
         function handleFormSubmit(event) {
             event.preventDefault();
@@ -322,6 +319,31 @@
             .finally(() => {
                 btn.innerText = originalText;
                 btn.disabled = false;
+            });
+        }
+    </script>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const links = document.querySelector('.nav-links');
+        if(btn) {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('open');
+                links.classList.toggle('open');
+                if(links.classList.contains('open')){
+                    document.body.style.overflow = 'hidden'; // 防止背景滚动
+                } else {
+                    document.body.style.overflow = '';
+                }
+            });
+            // 点击任何链接后自动收起
+            const items = links.querySelectorAll('a');
+            items.forEach(item => {
+                item.addEventListener('click', () => {
+                    btn.classList.remove('open');
+                    links.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
             });
         }
     </script>

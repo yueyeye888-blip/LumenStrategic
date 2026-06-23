@@ -179,3 +179,61 @@ footer {
 @keyframes fadeInOut { 0% { opacity: 0; transform: scale(0.5); transform-origin: center; } 100% { opacity: 1; transform: scale(1.2); transform-origin: center; } }
 .service-icon-svg { filter: drop-shadow(0 0 10px rgba(249, 217, 118, 0.4)); transition: transform 0.3s ease, filter 0.3s ease; }
 .card:hover .service-icon-svg { transform: scale(1.15) translateY(-5px); filter: drop-shadow(0 0 15px rgba(249, 217, 118, 0.8)); }
+
+/* --- Hamburger Menu & Mobile Nav (c.capital style) --- */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    cursor: pointer;
+    z-index: 1000;
+}
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    transition: all 0.3s ease-in-out;
+    border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+    .nav-right-wrap { gap: 15px !important; }
+    .hamburger {
+        display: flex;
+    }
+    .hamburger.open span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.open span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.open span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 0; 
+        right: -100%; /* 默认全屏且滑出屏幕右侧隐藏 */
+        width: 100vw;
+        height: 100vh;
+        background-color: #040812; /* 干净纯粹的全屏深色背景 */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 40px !important;
+        transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        z-index: 999;
+    }
+    .nav-links.open {
+        right: 0;
+    }
+    .nav-links a {
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 2px;
+    }
+}

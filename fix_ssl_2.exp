@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+set timeout 120
+spawn ssh -o StrictHostKeyChecking=no root@103.73.161.155
+expect "*?assword:*"
+send "Yry20021002\r"
+expect "*# "
+# Delete the partially created let's encrypt folders to ensure a clean state
+send "rm -rf /etc/letsencrypt/archive/lumstrat.com /etc/letsencrypt/live/lumstrat.com /etc/letsencrypt/renewal/lumstrat.com.conf\r"
+expect "*# "
+send "systemctl restart nginx\r"
+expect "*# "
+send "sleep 2\r"
+expect "*# "
+send "certbot --nginx -d lumstrat.com -d www.lumstrat.com --non-interactive --agree-tos -m admin@lumstrat.com\r"
+expect "*# "
+send "exit\r"
+expect eof

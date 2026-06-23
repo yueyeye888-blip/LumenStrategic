@@ -1,0 +1,22 @@
+#!/usr/bin/expect -f
+set timeout 600
+spawn ssh -o StrictHostKeyChecking=no root@103.73.161.155
+expect "*?assword:*"
+send "Yry20021002\r"
+expect {
+    "*# " { send "apt update -y && apt install -y git python3 python3-venv\r" }
+    timeout { exit 1 }
+}
+expect "*# "
+send "rm -rf LumenStrategic\r"
+expect "*# "
+send "git clone https://github.com/yueyeye888-blip/LumenStrategic.git\r"
+expect "*# "
+send "cd LumenStrategic/backend && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt\r"
+expect "*# "
+send "pkill -f 'python3 app.py' || true\r"
+expect "*# "
+send "nohup python3 app.py > backend.log 2>&1 &\r"
+expect "*# "
+send "exit\r"
+expect eof

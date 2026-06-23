@@ -1,0 +1,18 @@
+#!/usr/bin/expect -f
+set timeout 120
+spawn ssh -o StrictHostKeyChecking=no root@103.73.161.155
+expect "*?assword:*"
+send "Yry20021002\r"
+expect "*# "
+# Completley wipe certbot account to force fresh registration
+send "rm -rf /etc/letsencrypt/accounts/*\r"
+expect "*# "
+send "rm -rf /etc/letsencrypt/archive/* /etc/letsencrypt/live/* /etc/letsencrypt/renewal/*\r"
+expect "*# "
+# Register account first
+send "certbot register --non-interactive --agree-tos -m contact@lumstrat.com\r"
+expect "*# "
+send "certbot --nginx -d lumstrat.com -d www.lumstrat.com --non-interactive\r"
+expect "*# "
+send "exit\r"
+expect eof

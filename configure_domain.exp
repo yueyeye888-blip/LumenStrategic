@@ -1,0 +1,51 @@
+#!/usr/bin/expect -f
+set timeout 120
+spawn ssh -o StrictHostKeyChecking=no root@103.73.161.155
+expect "*?assword:*"
+send "Yry20021002\r"
+expect "*# "
+
+# 1. Update front-end code with git pull
+send "cd /root/LumenStrategic && git pull\r"
+expect "*# "
+send "rm -rf /var/www/html/* && cp -r /root/LumenStrategic/* /var/www/html/\r"
+expect "*# "
+
+# 2. Configure Nginx with reverse proxy for the Flask backend
+send "cat << 'NCONF' > /etc/nginx/sites-available/lumstrat.com\r"
+send "server {\r"
+send "    listen 80;\r"
+send "    server_name lumstrat.com www.lumstrat.com;\r"
+send "    root /var/www/html;\r"
+send "    index index.html;\r"
+send "    location / {\r"
+send "        try_files \\\$uri \\\$uri/ @backend;\r"
+send "    }\r"
+send "    location @backend {\r"
+send "        proxy_pass http://127.0.0.1:5000;\r"
+send "        proxy_set_header Host \\\$host;\r"
+send "        proxy_set_header X-Real-IP \\\$remote_addr;\r"
+send "        proxy_set_header X-Forwarded-For \\\$proxy_add_x_forwarded_for;\r"
+send "        proxy_set_header X-Forwarded-Proto \\\$scheme;\r"
+send "    }\r"
+send "}\r"
+send "NCONF\r"
+expect "*# "
+
+# 3. Enable Nginx site and disable default
+send "ln -sf /etc/nginx/sites-available/lumstrat.com /etc/nginx/sites-enabled/\r"
+expect "*# "
+send "rm -f /etc/nginx/sites-enabled/default\r"
+expect "*# "
+send "systemctl restart nginx\r"
+expect "*# "
+
+# 4. Install Certbot and obtain HTTPS certificate
+send "apt update -y && apt install -y certbot python3-certbot-nginx\r"
+expect "*# "
+# We attempt to run certbot. If DNS isn't fully propagated yet, it might fail. We use --non-interactive.
+send "certbot --nginx -d lumstrat.com -d www.lumstrat.com --non-interactive --agree-tos -m admin@lumstrat.com\r"
+expect "*# "
+
+send "exit\r"
+expect eof

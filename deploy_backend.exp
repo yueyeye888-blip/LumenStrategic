@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout 60
+spawn ssh -o StrictHostKeyChecking=no root@103.73.161.155
+expect "*?assword:*"
+send "Yry20021002\r"
+expect "*# "
+send "cd /root/LumenStrategic && git pull\r"
+expect "*# "
+send "pkill -f 'python3 app.py' || true\r"
+expect "*# "
+send "cd backend && source venv/bin/activate && nohup python3 app.py > backend.log 2>&1 &\r"
+expect "*# "
+send "exit\r"
+expect eof

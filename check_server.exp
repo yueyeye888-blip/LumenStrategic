@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout 60
+spawn ssh -o StrictHostKeyChecking=no root@103.73.161.155
+expect "*?assword:*"
+send "Yry20021002\r"
+expect "*# "
+send "ls -la /var/www/html\r"
+expect "*# "
+send "cat /etc/nginx/sites-enabled/lumstrat.com\r"
+expect "*# "
+send "nginx -t\r"
+expect "*# "
+send "exit\r"
+expect eof
