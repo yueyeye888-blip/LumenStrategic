@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lumen Strategic Capital</title>
-    <link rel="stylesheet" href="css/main.css?v=28">
+    <link rel="stylesheet" href="css/main.css?v=29">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -283,7 +283,7 @@
         // 当你买好服务器后，请将这里的地址替换为你服务器的真实 IP 或者域名
         // 例如： "http://123.45.67.89:5000/api/submit"
         // API Endpoint is now securely relative because frontend and backend will share the same domain (https://lumstrat.com)
-        window.BACKEND_API_URL = "http://127.0.0.1:5000/api/submit";
+        window.BACKEND_API_URL = "/api/submit";
 
         function handleFormSubmit(event) {
             event.preventDefault();
@@ -330,11 +330,6 @@
             btn.addEventListener('click', function() {
                 this.classList.toggle('open');
                 links.classList.toggle('open');
-                if(links.classList.contains('open')){
-                    document.body.style.overflow = 'hidden'; // 防止背景滚动
-                } else {
-                    document.body.style.overflow = '';
-                }
             });
             // 点击任何链接后自动收起
             const items = links.querySelectorAll('a');
@@ -342,7 +337,6 @@
                 item.addEventListener('click', () => {
                     btn.classList.remove('open');
                     links.classList.remove('open');
-                    document.body.style.overflow = '';
                 });
             });
         }
